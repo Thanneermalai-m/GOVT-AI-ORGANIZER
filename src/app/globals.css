@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617;
+  --foreground: #e5e7eb;
+  --accent: #22d3ee;
+  --accent-muted: rgba(34, 211, 238, 0.15);
+}
+
+html.light {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --accent: #0891b2;
+  --accent-muted: rgba(8, 145, 178, 0.12);
+}
+
+html.dark {
+  --background: #020617;
+  --foreground: #e5e7eb;
+  --accent: #22d3ee;
+  --accent-muted: rgba(34, 211, 238, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #020617;
+    --foreground: #e5e7eb;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #1e293b 0, #020617 40%),
+    radial-gradient(circle at bottom right, #0f172a 0, #020617 55%);
+  color: var(--foreground);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
